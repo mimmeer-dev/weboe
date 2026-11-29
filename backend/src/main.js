@@ -1,14 +1,10 @@
 import * as path from "node:path"
-import * as file from "node:fs"
-import * as os from "node:os"
+import * as Config from "./config.js"
 // initialization
-const configDirectory = path.join(os.homedir(), ".weboe/")
+const serverDirectory = path.resolve(import.meta.dirname+"/..")
 
 function init() { // We use a function to keep the variables scoped
-    console.log(`Using config at: ${configDirectory}`)
-    if (!file.existsSync(configDirectory)) {
-        file.mkdirSync(configDirectory)
-    }
+    console.log(`Server project is at ${serverDirectory}`)
 }
 
 init()

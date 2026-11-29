@@ -4,7 +4,7 @@ import * as Config from "./config.js"
 const serverDirectory = path.resolve(import.meta.dirname+"/..")
 
 function init() { // We use a function to keep the variables scoped
-    console.log(`Server project is at ${serverDirectory}`)
+    // nothing yet. XD
 }
 
 init()

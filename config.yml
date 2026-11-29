@@ -1,2 +1,3 @@
 serverPorts:
     terminal: 5000
+password: "password123" # PLEASE change this

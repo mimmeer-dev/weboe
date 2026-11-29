@@ -25,7 +25,13 @@ if (!file.existsSync(configFile)) {
 
 console.log(`Using config: ${configFile}`)
 
-export const decodedConfig = yaml.parse(configFile)
+const config = file.readFileSync(configFile, 'utf8')
+export const decodedConfig = yaml.parse(config)
+
+if (decodedConfig.password == "password123") {
+    console.warn("WARN: The password is currently the default password. Please change this IMMEDIATELY.")
+    console.log("See README.md on how.")
+}
 
 export function getServicePort(service) {
 

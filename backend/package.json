@@ -19,6 +19,7 @@
     "dev": "node src/main.js"
   },
   "dependencies": {
+    "ws": "^8.23.1",
     "yaml": "^2.9.1"
   }
 }

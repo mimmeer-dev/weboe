@@ -3,6 +3,7 @@
 import * as WebSocket from "ws"
 import * as Config from "./config.js"
 import * as uuid from "uuid"
+import * as os from "node:os"
 import "node:process"
 
 console.log("[WEBSHELL] Starting Terminal WebSocket Server...")
@@ -19,6 +20,33 @@ let webSocketServer: WebSocket.WebSocketServer = new WebSocket.WebSocketServer({
 });
 
 let allSessions = {}
+
+let platform: string = "unknown"
+let baseplat: string = os.platform().toString();
+let arch: string = os.arch().toString();
+if (baseplat=="win32") {
+  if (arch=="x64") {
+    platform = "Windows x64"
+  } else if (arch=="ia32") {
+    platform = "Windows"
+  } else if (arch=="arm") {
+    platform = "Windows (RT?) ARM32"
+  } else if (arch=="arm64") {
+    platform = "Windows ARM64"
+  }
+} else if (baseplat=="darwin") {
+  if (arch=="x64") {
+    platform = "macOS Intel"
+  } else if (arch=="ia32") {
+    platform = "OSX Intel: 32-bit"
+  } else if (arch=="ppc" || arch=="ppc64") {
+    platform = "OSX PowerPC"
+  } else if (arch=="arm64") {
+    platform = "macOS Apple Silicon"
+  }
+} else if (baseplat=="linux") {
+  platform = `Linux ${arch}`
+}
 
 console.log(`[WEBSHELL] Shell for all connections: "${Config.getShell()}"`)
 
@@ -46,6 +74,9 @@ webSocketServer.on('connection', function connection(ws) {
       console.log(e)
     }
   });
-
-  ws.send('');
+  let hello = {
+    "type": "stdout",
+    "content": `Welcome to ${os.hostname} (platform: ${platform})\r\n`
+  }
+  ws.send(JSON.stringify(hello));
 });

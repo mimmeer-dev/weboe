@@ -25,7 +25,9 @@ connection.addEventListener("message", (e) => {
     let data = JSON.parse(e.data)
     if (data.type == "act") {
         if (data.subtype == "open") {
-            term.write(`Session ID: ${data.sessionID}\r\n`)
+            console.log(`Session ID: ${data.sessionID}\r\n`)
         }
+    } else if (data.type == "stdout") {
+        term.write(data.content)
     }
 })

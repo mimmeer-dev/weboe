@@ -13,13 +13,23 @@
   "license": "MIT",
   "author": "Mimmeer",
   "type": "module",
-  "main": "src/main.js",
+  "main": "src/main.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node src/main.js"
+    "dev": "tsx watch src/main.ts -d",
+    "start": "tsx watch src/main.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@lydell/node-pty": "^1.2.0-beta.18",
+    "uuid": "^14.0.3",
     "ws": "^8.23.1",
     "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

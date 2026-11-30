@@ -51,3 +51,10 @@ export function getServicePort(service: string) {
         return -1
     }
 }
+
+export function getShell() {
+    if (process.platform == "win32") {
+        return process.env.ComSpec || 'cmd.exe';
+    }
+    return os.userInfo().shell || process.env.SHELL || '/bin/sh'
+}

@@ -67,16 +67,20 @@ webSocketServer.on('connection', function connection(ws) {
           }
           this.send(JSON.stringify(act))
         }
-        console.log(`Session with ID ${sessionId} joined`)
+        if (!decoded.session) {
+          let hello = {
+            "type": "stdout",
+            "content": `Welcome to ${os.hostname} (platform: ${platform})\r\n`
+          }
+          ws.send(JSON.stringify(hello));
+          console.log(`Session with ID ${sessionId} joined`)
+        } else {
+          console.log(`Session with ID ${sessionId} reconnected`)
+        }
       }
     }
     catch (e) {
       console.log(e)
     }
   });
-  let hello = {
-    "type": "stdout",
-    "content": `Welcome to ${os.hostname} (platform: ${platform})\r\n`
-  }
-  ws.send(JSON.stringify(hello));
 });
